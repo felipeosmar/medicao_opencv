@@ -1,0 +1,51 @@
+# Configurações do Sistema de Detecção e Medição
+
+# Calibração
+calibration:
+  method: "aruco"  # "aruco" ou "chessboard"
+  aruco_marker_id: 0
+  aruco_marker_size_mm: 50.0  # Tamanho real do marker em mm
+  chessboard_pattern: [9, 6]  # Padrão interno do tabuleiro
+  chessboard_square_size_mm: 25.0
+  calibration_file: "models/calibration_params.pkl"
+
+# Treinamento
+training:
+  method: "orb"  # "orb", "sift", "template"
+  min_images_per_object: 5
+  orb_features: 2000
+  sift_features: 1000
+  template_scales: [0.5, 0.75, 1.0, 1.25, 1.5]
+  models_dir: "models/trained_models"
+
+# Detecção
+detection:
+  confidence_threshold: 0.7
+  match_threshold: 50  # Número mínimo de matches para ORB/SIFT
+  nms_threshold: 0.3  # Non-maximum suppression
+  tracking_enabled: true
+  max_tracking_frames: 30
+
+# Medição
+measurement:
+  show_bounding_box: true
+  show_dimensions: true
+  show_area: true
+  line_thickness: 2
+  font_scale: 0.6
+  color_box: [0, 255, 0]  # Verde em BGR
+  color_text: [255, 255, 255]  # Branco
+
+# Vídeo
+video:
+  output_dir: "data/output"
+  save_annotated_video: true
+  save_detections_csv: true
+  display_fps: true
+  max_fps: 30
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  save_logs: true
+  log_file: "logs/detection.log"
